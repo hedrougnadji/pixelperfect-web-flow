@@ -1,8 +1,9 @@
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { Link } from "react-router-dom";
 import { Layout } from "@/components/Layout";
 import { Icon } from "@/components/Icon";
 import { Toggle } from "@/components/Toggle";
+import { Campaign, loadCampaigns, saveCampaigns } from "@/data/campaigns";
 
 const kpis = [
   { label: "RPM", value: "1,248", icon: "speed", trend: { icon: "trending_up", text: "+12% vs last hour", color: "text-secondary" } },
@@ -11,15 +12,6 @@ const kpis = [
   { label: "Retries", value: "832", icon: "history", trend: { icon: "schedule", text: "Queue active", color: "text-on-surface-variant" } },
   { label: "Timeout", value: "24", icon: "timer_off", trend: { icon: "bolt", text: "Timed out (>10s)", color: "text-on-surface-variant" } },
   { label: "Captcha", value: "312", icon: "shield", trend: { icon: "sync", text: "Solving: 14s", color: "text-on-surface-variant" } },
-];
-
-interface Campaign { name: string; id: string; createdAt: string; success: number; failed: number; retries: number; timeout: number; captcha: number; running: boolean; }
-
-const initialCampaigns: Campaign[] = [
-  { name: "Regional Dispatch v1.2", id: "00293-A", createdAt: "May 14, 2024", success: 12401, failed: 42, retries: 112, timeout: 8, captcha: 84, running: true },
-  { name: "Global Webhook Relay", id: "00481-B", createdAt: "May 12, 2024", success: 28902, failed: 12, retries: 451, timeout: 4, captcha: 192, running: true },
-  { name: "Inventory Sync Alpha", id: "00122-C", createdAt: "May 08, 2024", success: 0, failed: 0, retries: 0, timeout: 0, captcha: 0, running: false },
-  { name: "Mass Payload Validator", id: "00551-X", createdAt: "May 02, 2024", success: 4599, failed: 70, retries: 269, timeout: 14, captcha: 36, running: true },
 ];
 
 const formatDate = (d: Date) =>
@@ -32,9 +24,11 @@ const randomId = () => {
 };
 
 export default function Dashboard() {
-  const [campaigns, setCampaigns] = useState(initialCampaigns);
+  const [campaigns, setCampaigns] = useState<Campaign[]>(() => loadCampaigns());
   const [modalOpen, setModalOpen] = useState(false);
   const [newName, setNewName] = useState("");
+
+  useEffect(() => { saveCampaigns(campaigns); }, [campaigns]);
 
   const toggle = (i: number) =>
     setCampaigns(c => c.map((row, idx) => idx === i ? { ...row, running: !row.running } : row));

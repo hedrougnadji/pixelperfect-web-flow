@@ -3,6 +3,7 @@ import { useParams, useSearchParams } from "react-router-dom";
 import { Layout } from "@/components/Layout";
 import { Icon } from "@/components/Icon";
 import { Toggle } from "@/components/Toggle";
+import { loadCampaigns } from "@/data/campaigns";
 
 interface Field {
   key: string;
@@ -16,6 +17,9 @@ export default function Configurations() {
   const { id } = useParams();
   const [searchParams] = useSearchParams();
   const campaignName = searchParams.get("name");
+
+  const campaigns = loadCampaigns();
+  const [selectedCampaign, setSelectedCampaign] = useState<string>(id ?? "");
 
   const [proxy, setProxy] = useState(false);
   const [fields, setFields] = useState<Field[]>([
@@ -49,6 +53,18 @@ export default function Configurations() {
             <h2 className="text-headline-sm text-on-surface">Target Section</h2>
           </div>
           <div className="p-lg flex flex-col gap-md">
+            <Field label="Campaign">
+              <select
+                className="input"
+                value={selectedCampaign}
+                onChange={(e) => setSelectedCampaign(e.target.value)}
+              >
+                <option value="">— Select a campaign —</option>
+                {campaigns.map((c) => (
+                  <option key={c.id} value={c.id}>{c.name} (ID: {c.id})</option>
+                ))}
+              </select>
+            </Field>
             <Field label="URL"><input className="input" placeholder="https://store-domain.com" /></Field>
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-md">
               <Field label="Platform">
