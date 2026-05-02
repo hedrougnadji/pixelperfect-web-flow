@@ -1,4 +1,5 @@
 import { useState } from "react";
+import { Link } from "react-router-dom";
 import { Layout } from "@/components/Layout";
 import { Icon } from "@/components/Icon";
 import { Toggle } from "@/components/Toggle";
@@ -127,9 +128,12 @@ export default function Dashboard() {
                   <td className="px-lg py-md">
                     <div className="flex items-center gap-sm">
                       <Toggle checked={c.running} onChange={() => toggle(i)} />
-                      <button className="flex items-center gap-xs px-md py-sm rounded-lg border border-outline-variant text-on-surface-variant hover:bg-surface-container hover:text-on-surface text-label-md font-medium">
+                      <Link
+                        to={`/configurations/${encodeURIComponent(c.id)}?name=${encodeURIComponent(c.name)}`}
+                        className="flex items-center gap-xs px-md py-sm rounded-lg border border-outline-variant text-on-surface-variant hover:bg-surface-container hover:text-on-surface text-label-md font-medium"
+                      >
                         <Icon name="tune" size={16} /> Configure
-                      </button>
+                      </Link>
                     </div>
                   </td>
                 </tr>

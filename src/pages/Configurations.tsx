@@ -1,4 +1,5 @@
 import { useState } from "react";
+import { useParams, useSearchParams } from "react-router-dom";
 import { Layout } from "@/components/Layout";
 import { Icon } from "@/components/Icon";
 import { Toggle } from "@/components/Toggle";
@@ -12,6 +13,10 @@ interface Field {
 }
 
 export default function Configurations() {
+  const { id } = useParams();
+  const [searchParams] = useSearchParams();
+  const campaignName = searchParams.get("name");
+
   const [proxy, setProxy] = useState(false);
   const [fields, setFields] = useState<Field[]>([
     { key: "product_name", value: "T-Shirt", type: "text", list: false },
@@ -28,9 +33,13 @@ export default function Configurations() {
   return (
     <Layout>
       <section className="text-center">
-        <h1 className="text-display-lg text-on-surface">Order Configuration</h1>
+        <h1 className="text-display-lg text-on-surface">
+          {campaignName ? `Configure: ${campaignName}` : "Order Configuration"}
+        </h1>
         <p className="text-body-md text-on-surface-variant mt-xs">
-          Streamline your industrial fulfillment process with precision logic and systematic controls.
+          {id
+            ? `Editing campaign ID: ${id}`
+            : "Streamline your industrial fulfillment process with precision logic and systematic controls."}
         </p>
       </section>
 
