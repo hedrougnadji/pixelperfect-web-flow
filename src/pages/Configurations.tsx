@@ -18,7 +18,7 @@ export default function Configurations() {
   const [searchParams] = useSearchParams();
   const campaignName = searchParams.get("name");
 
-  const campaigns = loadCampaigns();
+  const removeField = (i: number) => setFields(f => f.filter((_, idx) => idx !== i));
   const [selectedCampaign, setSelectedCampaign] = useState<string>(id ?? "");
 
   const [proxy, setProxy] = useState(false);
