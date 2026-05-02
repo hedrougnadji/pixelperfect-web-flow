@@ -12,18 +12,44 @@ const kpis = [
   { label: "Captcha", value: "312", icon: "shield", trend: { icon: "sync", text: "Solving: 14s", color: "text-on-surface-variant" } },
 ];
 
-interface Campaign { name: string; id: string; success: number; failed: number; retries: number; timeout: number; captcha: number; running: boolean; }
+interface Campaign { name: string; id: string; createdAt: string; success: number; failed: number; retries: number; timeout: number; captcha: number; running: boolean; }
 
 const initialCampaigns: Campaign[] = [
-  { name: "Regional Dispatch v1.2", id: "00293-A", success: 12401, failed: 42, retries: 112, timeout: 8, captcha: 84, running: true },
-  { name: "Global Webhook Relay", id: "00481-B", success: 28902, failed: 12, retries: 451, timeout: 4, captcha: 192, running: true },
-  { name: "Inventory Sync Alpha", id: "00122-C", success: 0, failed: 0, retries: 0, timeout: 0, captcha: 0, running: false },
-  { name: "Mass Payload Validator", id: "00551-X", success: 4599, failed: 70, retries: 269, timeout: 14, captcha: 36, running: true },
+  { name: "Regional Dispatch v1.2", id: "00293-A", createdAt: "May 14, 2024", success: 12401, failed: 42, retries: 112, timeout: 8, captcha: 84, running: true },
+  { name: "Global Webhook Relay", id: "00481-B", createdAt: "May 12, 2024", success: 28902, failed: 12, retries: 451, timeout: 4, captcha: 192, running: true },
+  { name: "Inventory Sync Alpha", id: "00122-C", createdAt: "May 08, 2024", success: 0, failed: 0, retries: 0, timeout: 0, captcha: 0, running: false },
+  { name: "Mass Payload Validator", id: "00551-X", createdAt: "May 02, 2024", success: 4599, failed: 70, retries: 269, timeout: 14, captcha: 36, running: true },
 ];
+
+const formatDate = (d: Date) =>
+  d.toLocaleDateString("en-US", { month: "short", day: "2-digit", year: "numeric" });
+
+const randomId = () => {
+  const num = Math.floor(Math.random() * 90000 + 10000);
+  const letter = String.fromCharCode(65 + Math.floor(Math.random() * 26));
+  return `${num}-${letter}`;
+};
 
 export default function Dashboard() {
   const [campaigns, setCampaigns] = useState(initialCampaigns);
-  const toggle = (i: number) => setCampaigns(c => c.map((row, idx) => idx === i ? { ...row, running: !row.running } : row));
+  const [modalOpen, setModalOpen] = useState(false);
+  const [newName, setNewName] = useState("");
+
+  const toggle = (i: number) =>
+    setCampaigns(c => c.map((row, idx) => idx === i ? { ...row, running: !row.running } : row));
+
+  const closeModal = () => { setModalOpen(false); setNewName(""); };
+
+  const createCampaign = (e: React.FormEvent) => {
+    e.preventDefault();
+    const name = newName.trim();
+    if (!name) return;
+    setCampaigns(c => [
+      ...c,
+      { name, id: randomId(), createdAt: formatDate(new Date()), success: 0, failed: 0, retries: 0, timeout: 0, captcha: 0, running: true },
+    ]);
+    closeModal();
+  };
 
   return (
     <Layout>
@@ -60,7 +86,10 @@ export default function Dashboard() {
               {campaigns.length} Total
             </span>
           </div>
-          <button className="flex items-center gap-xs px-md py-sm rounded-lg bg-secondary text-secondary-foreground hover:bg-secondary-container transition-colors text-label-md font-medium">
+          <button
+            onClick={() => setModalOpen(true)}
+            className="flex items-center gap-xs px-md py-sm rounded-lg bg-secondary text-secondary-foreground hover:bg-secondary-container transition-colors text-label-md font-medium"
+          >
             <Icon name="add" size={18} />
             Create Campaign
           </button>
@@ -69,7 +98,7 @@ export default function Dashboard() {
           <table className="w-full text-body-md">
             <thead>
               <tr className="text-left text-label-bold text-on-surface-variant uppercase border-b border-outline-variant bg-surface-container-low">
-                {["Campaign Name", "Success", "Failed", "Retries", "Timeout", "Captcha", "Status", "Action"].map(h => (
+                {["Campaign Name", "Created", "Success", "Failed", "Retries", "Timeout", "Captcha", "Status", "Action"].map(h => (
                   <th key={h} className="px-lg py-md font-semibold tracking-wider">{h}</th>
                 ))}
               </tr>
@@ -81,6 +110,7 @@ export default function Dashboard() {
                     <div className="font-medium text-on-surface">{c.name}</div>
                     <div className="text-caption text-on-surface-variant">ID: {c.id}</div>
                   </td>
+                  <td className="px-lg py-md text-on-surface-variant whitespace-nowrap">{c.createdAt}</td>
                   <td className="px-lg py-md text-success font-medium">{c.success.toLocaleString()}</td>
                   <td className="px-lg py-md text-destructive font-medium">{c.failed}</td>
                   <td className="px-lg py-md">{c.retries}</td>
@@ -108,6 +138,44 @@ export default function Dashboard() {
           </table>
         </div>
       </section>
+
+      {modalOpen && (
+        <div
+          className="fixed inset-0 z-50 flex items-center justify-center bg-on-surface/40 backdrop-blur-sm p-md"
+          onClick={closeModal}
+        >
+          <form
+            onSubmit={createCampaign}
+            onClick={(e) => e.stopPropagation()}
+            className="w-full max-w-md bg-surface-container-lowest rounded-lg shadow-xl border border-outline-variant overflow-hidden animate-in fade-in zoom-in-95"
+          >
+            <div className="flex items-center justify-between px-lg py-md border-b border-outline-variant">
+              <h3 className="text-headline-sm text-on-surface">Create Campaign</h3>
+              <button type="button" onClick={closeModal} className="p-1 rounded hover:bg-surface-container text-on-surface-variant">
+                <Icon name="close" size={20} />
+              </button>
+            </div>
+            <div className="p-lg flex flex-col gap-sm">
+              <label className="text-label-md font-medium text-on-surface-variant uppercase tracking-wide">Campaign Name</label>
+              <input
+                autoFocus
+                value={newName}
+                onChange={(e) => setNewName(e.target.value)}
+                placeholder="e.g. Holiday Dispatch v3"
+                className="input"
+              />
+            </div>
+            <div className="flex items-center justify-end gap-sm px-lg py-md bg-surface-container-low border-t border-outline-variant">
+              <button type="button" onClick={closeModal} className="px-md py-sm rounded-lg border border-outline-variant text-on-surface hover:bg-surface-container text-label-md font-medium">
+                Cancel
+              </button>
+              <button type="submit" disabled={!newName.trim()} className="flex items-center gap-xs px-md py-sm rounded-lg bg-secondary text-secondary-foreground hover:bg-secondary-container transition-colors text-label-md font-medium disabled:opacity-50">
+                <Icon name="check" size={16} /> Save Campaign
+              </button>
+            </div>
+          </form>
+        </div>
+      )}
     </Layout>
   );
 }
