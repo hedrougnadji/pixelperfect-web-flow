@@ -34,7 +34,7 @@ export default function Configurations() {
     setFields(f => f.map((row, idx) => idx === i ? { ...row, ...patch } : row));
 
   const addField = () =>
-    setFields(f => [...f, { key: "", value: "", type: "text", list: false }]);
+    setFields(f => [...f, { key: `field_${f.length + 1}`, value: "", type: "text", list: false }]);
 
   return (
     <Layout>
@@ -97,7 +97,7 @@ export default function Configurations() {
       <section className="bg-surface-container-lowest border border-outline-variant rounded-lg shadow-sm overflow-hidden">
         <div className="px-lg py-md bg-surface-container-low border-b border-outline-variant flex items-center justify-between">
           <h2 className="text-headline-sm text-on-surface">Form Fields Section</h2>
-          <button onClick={addField} className="flex items-center gap-xs px-md py-sm rounded-lg border border-outline-variant text-on-surface hover:bg-surface-container text-label-md font-medium">
+          <button type="button" onClick={addField} className="flex items-center gap-xs px-md py-sm rounded-lg border border-outline-variant text-on-surface hover:bg-surface-container text-label-md font-medium">
             <Icon name="add" size={16} /> Add Field
           </button>
         </div>
