@@ -170,7 +170,7 @@ export default function Dashboard() {
                 Cancel
               </button>
               <button type="submit" disabled={!newName.trim()} className="flex items-center gap-xs px-md py-sm rounded-lg bg-secondary text-secondary-foreground hover:bg-secondary-container transition-colors text-label-md font-medium disabled:opacity-50">
-                <Icon name="check" size={16} /> Save Campaign
+                <Icon name="check" size={16} /> Create
               </button>
             </div>
           </form>
