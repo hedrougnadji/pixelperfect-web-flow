@@ -159,9 +159,6 @@ export default function Configurations() {
               </div>
             ))}
           </div>
-              </div>
-            ))}
-          </div>
         </div>
       </section>
 
