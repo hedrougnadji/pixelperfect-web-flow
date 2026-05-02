@@ -102,19 +102,20 @@ export default function Configurations() {
           </button>
         </div>
         <div className="p-lg overflow-x-auto">
-          <div className="grid grid-cols-12 gap-md text-label-md font-medium text-on-surface-variant pb-sm border-b border-outline-variant min-w-[700px]">
+          <div className="grid grid-cols-12 gap-md text-label-md font-medium text-on-surface-variant pb-sm border-b border-outline-variant min-w-[760px]">
             <div className="col-span-3">Key</div>
-            <div className="col-span-4">Value</div>
-            <div className="col-span-3">Type</div>
+            <div className="col-span-3">Value</div>
+            <div className="col-span-2">Type</div>
             <div className="col-span-2">List</div>
+            <div className="col-span-2 text-right">Action</div>
           </div>
-          <div className="divide-y divide-outline-variant min-w-[700px]">
+          <div className="divide-y divide-outline-variant min-w-[760px]">
             {fields.map((f, i) => (
               <div key={i} className="grid grid-cols-12 gap-md py-md items-start">
                 <div className="col-span-3">
                   <input className="input" value={f.key} onChange={(e) => update(i, { key: e.target.value })} />
                 </div>
-                <div className="col-span-4 flex flex-col gap-xs">
+                <div className="col-span-3 flex flex-col gap-xs">
                   {f.list && <label className="text-caption text-on-surface-variant">Selected Value</label>}
                   <input
                     className="input disabled:bg-surface-container disabled:text-on-surface-variant"
@@ -134,7 +135,7 @@ export default function Configurations() {
                     </div>
                   )}
                 </div>
-                <div className="col-span-3">
+                <div className="col-span-2">
                   <select className="input" value={f.type} onChange={(e) => update(i, { type: e.target.value })}>
                     <option value="text">text</option>
                     <option value="empty">empty</option>
@@ -145,6 +146,19 @@ export default function Configurations() {
                 <div className="col-span-2 pt-2">
                   <Toggle checked={f.list} onChange={(v) => update(i, { list: v })} />
                 </div>
+                <div className="col-span-2 flex justify-end pt-1">
+                  <button
+                    type="button"
+                    onClick={() => removeField(i)}
+                    aria-label="Delete field"
+                    className="p-2 rounded-lg text-on-surface-variant hover:bg-error-container hover:text-on-error-container transition-colors"
+                  >
+                    <Icon name="delete" size={18} />
+                  </button>
+                </div>
+              </div>
+            ))}
+          </div>
               </div>
             ))}
           </div>
