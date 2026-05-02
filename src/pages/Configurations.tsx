@@ -126,7 +126,7 @@ export default function Configurations() {
 
       <button className="w-full flex items-center justify-center gap-sm py-md rounded-lg bg-secondary text-secondary-foreground hover:bg-secondary-container transition-colors font-semibold text-body-lg">
         <Icon name="settings" size={20} />
-        Generate JSON
+        SAVE
       </button>
 
       <section className="bg-[#0f172a] text-white rounded-lg overflow-hidden border border-outline-variant">
