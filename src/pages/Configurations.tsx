@@ -18,7 +18,7 @@ export default function Configurations() {
   const [searchParams] = useSearchParams();
   const campaignName = searchParams.get("name");
 
-  const removeField = (i: number) => setFields(f => f.filter((_, idx) => idx !== i));
+  const campaigns = loadCampaigns();
   const [selectedCampaign, setSelectedCampaign] = useState<string>(id ?? "");
 
   const [proxy, setProxy] = useState(false);
@@ -27,6 +27,8 @@ export default function Configurations() {
     { key: "separator_line", value: "", type: "empty", list: false },
     { key: "color_options", value: "Red", type: "select", list: true, wordlist: "Colors_Main_List" },
   ]);
+
+  const removeField = (i: number) => setFields(f => f.filter((_, idx) => idx !== i));
 
   const update = (i: number, patch: Partial<Field>) =>
     setFields(f => f.map((row, idx) => idx === i ? { ...row, ...patch } : row));
