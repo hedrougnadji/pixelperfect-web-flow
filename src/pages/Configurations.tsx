@@ -128,21 +128,6 @@ export default function Configurations() {
         <Icon name="settings" size={20} />
         SAVE
       </button>
-
-      <section className="bg-[#0f172a] text-white rounded-lg overflow-hidden border border-outline-variant">
-        <div className="flex items-center justify-between px-md py-sm border-b border-white/10">
-          <div className="flex items-center gap-xs">
-            <span className="h-3 w-3 rounded-full bg-red-500" />
-            <span className="h-3 w-3 rounded-full bg-yellow-500" />
-            <span className="h-3 w-3 rounded-full bg-green-500" />
-            <span className="ml-md text-caption text-white/70">output.json</span>
-          </div>
-          <button className="flex items-center gap-xs text-caption text-white/70 hover:text-white">
-            <Icon name="content_copy" size={14} /> Copy JSON
-          </button>
-        </div>
-        <pre className="p-lg text-body-md font-mono text-emerald-300">{`{ }`}</pre>
-      </section>
     </Layout>
   );
 }
